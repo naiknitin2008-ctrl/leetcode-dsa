@@ -6,16 +6,18 @@ class Solution(object):
         """
         stack=[]
         for i in s:
-            if i=='(' or i=='{' or i=='[':
+            if i=="[" or i=="(" or i=="{":
                 stack.append(i)
             else:
                 if not stack:
                     return False
-                top = stack.pop()
-                if i==')' and top!='(':
+                top=stack[-1]
+                if i==')' and top=='(':
+                    stack.pop()
+                elif i=="}" and top=="{":
+                    stack.pop()
+                elif i=="]" and top=="[":
+                        stack.pop()
+                else:
                     return False
-                if i=='}' and top !='{':
-                    return False
-                if i==']' and top!='[':
-                    return False
-        return len(stack)==0
+        return not stack
