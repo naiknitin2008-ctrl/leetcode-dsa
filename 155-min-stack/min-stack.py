@@ -1,16 +1,17 @@
 class MinStack(object):
     def __init__(self):
-        self.s=[]
-        self.m=[]
-    def push(self, val):
-        self.s.append(val)
-        if not self.m or val<=self.m[-1]:
-            self.m.append(val)
+        self.stack=[]
+        self.minstack=[]
+    def push(self,value):
+        self.stack.append(value)
+        if not self.minstack:
+            self.minstack.append(value)
+        else:
+            self.minstack.append(min(value,self.minstack[-1]))
     def pop(self):
-        x=self.s.pop()
-        if x==self.m[-1]:
-            self.m.pop()
+        self.stack.pop()
+        self.minstack.pop()
     def top(self):
-        return self.s[-1]
+        return self.stack[-1]
     def getMin(self):
-        return self.m[-1]
+        return self.minstack[-1]
